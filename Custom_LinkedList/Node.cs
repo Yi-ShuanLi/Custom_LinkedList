@@ -6,15 +6,15 @@ using System.Threading.Tasks;
 
 namespace Custom_LinkedList
 {
-    internal class Node
+    internal class Node<T>
     {
-        public string Data {  get; set; }   
-        public Node Next { get; set; }
-        public Node(string data) 
+        public T Data { get; set; }
+        public Node<T> Next { get; set; }
+        public Node(T data)
         {
             this.Data = data;
             this.Next = null;
-            
+
         }
     }
 }

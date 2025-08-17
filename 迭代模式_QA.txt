@@ -1,0 +1,20 @@
+1.介紹何謂迭代模式
+　　把資料一個一個依序取出的過程，自己從無到有建立物件容器時，外部如何把資料一個一個取出的內建方法(foreach、moveNext)
+　　使用某種方式去拿所以資料，我跟你要你主動給我，不需要瞭解內部的整個架構，只透過moveNext，只需要告訴我有無資料可以拿。
+　　把資料的儲存跟取出做拆分
+2.請介紹 IEnumerable IEnumerator 有何區別? 為何要支援能跑forEach的這件事，會需要拆分成兩個interface?
+　　IEnumerable:迭代模式:存放資料的地方，容器內部資料狀態是array或linkedList等無所謂
+　　IEnumerator:迭代器:把資料依序(正序、倒序、奇數、偶數等喜好)倒出的功能
+　　因為職責分離，可以達成客製化的效果(正序、倒序、奇數、偶數等喜好)，而非預設寫死的只有正序
+3.請定義何謂物件容器
+　　可不可以被跌代、輪巡
+　　裝物件的容器，array或linkedList這兩種模式都可以儲存資料或物件，兼顧順序性(index)、也能管理資料(增、刪、查、改)
+4.我們自己自製的LinkList是物件容器嗎? 如果是的話 為甚麼是?
+　　是，是由多個物件，head是寫死的方式，每個物件的next欄位去抓下一個物件，data欄位儲存資料
+5.請介紹 IEnumerable IEnumerator ICollection IList 這四個有何區別?
+　　IEnumerable:存放資料的地方，容器內部資料狀態是array或linkedList等無所謂
+　　IEnumerator:迭代器:把資料依序(正序、倒序、奇數、偶數等喜好)倒出的功能
+　　ICollection:對物件容器的管理(沒有index元素)的增加、刪除、查找
+　　IList:對物件容器的管理(有index元素)的增加、刪除、查找
+
+https://exfast.me/wp-content/uploads/2016/08/c8b3760274815e3c5fee36028b3fe8f0.png

@@ -1,9 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36301.6 d17.14
+VisualStudioVersion = 17.14.36301.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Custom_LinkedList", "Custom_LinkedList\Custom_LinkedList.csproj", "{D0D780C4-DC44-4543-8A36-263D176CEBB6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "測試物件容器", "測試物件容器\測試物件容器.csproj", "{7068598C-B120-4696-A8A6-C31B12ACCF6D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BST", "BST\BST.csproj", "{66685157-0C92-4627-9597-29461783BB6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BFS", "BFS\BFS.csproj", "{7E5A8F7E-7FEB-41B0-8116-B26F48695888}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +21,18 @@ Global
 		{D0D780C4-DC44-4543-8A36-263D176CEBB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D0D780C4-DC44-4543-8A36-263D176CEBB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D0D780C4-DC44-4543-8A36-263D176CEBB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7068598C-B120-4696-A8A6-C31B12ACCF6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7068598C-B120-4696-A8A6-C31B12ACCF6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7068598C-B120-4696-A8A6-C31B12ACCF6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7068598C-B120-4696-A8A6-C31B12ACCF6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66685157-0C92-4627-9597-29461783BB6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66685157-0C92-4627-9597-29461783BB6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66685157-0C92-4627-9597-29461783BB6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66685157-0C92-4627-9597-29461783BB6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E5A8F7E-7FEB-41B0-8116-B26F48695888}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E5A8F7E-7FEB-41B0-8116-B26F48695888}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E5A8F7E-7FEB-41B0-8116-B26F48695888}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E5A8F7E-7FEB-41B0-8116-B26F48695888}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

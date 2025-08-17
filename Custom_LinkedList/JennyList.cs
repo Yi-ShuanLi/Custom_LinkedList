@@ -1,23 +1,28 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Custom_LinkedList
 {
-    internal class JennyList
+    internal class JennyList<T> : IEnumerable<T>
     {
-       public Node head = null;
-       public int Count ;
+        public Node<T> head = null;
+        public int Count;
+        private int index = -1;
 
 
-        public string this[int index] { get => FindNode(index).Data; set => FindNode(index).Data = value; }
+        public object Current => FindNode(index).Data;
 
-        private Node FindNode(int index)
+        public T this[int index] { get => FindNode(index).Data; set => FindNode(index).Data = value; }
+
+        private Node<T> FindNode(int index)
         {
-            Node node = head;
+            Node<T> node = head;
             if (index > Count - 1 || index < 0)
             {
                 throw new IndexOutOfRangeException();
@@ -29,20 +34,20 @@ namespace Custom_LinkedList
             return node;
         }
 
-        public void Add(string data) 
+        public void Add(T data)
         {
             if (head == null)
             {
-                head = new Node(data);
-                Count++;               
+                head = new Node<T>(data);
+                Count++;
                 return;
             }
-            Node node = head;
-            while (node.Next != null) 
+            Node<T> node = head;
+            while (node.Next != null)
             {
                 node = node.Next;
             }
-            node.Next = new Node(data);            
+            node.Next = new Node<T>(data);
             Count++;
             //else if (head.Next==null)
             //{
@@ -57,22 +62,22 @@ namespace Custom_LinkedList
             //    head.Next.Next.Next=new Node(data);
             //}
         }
-        public void Insert(int index, string data) 
+        public void Insert(int index, T data)
         {
             index = index < 0 ? 0 : index;
             index = index > Count ? Count : index;
-            Node node = head;       
+            Node<T> node = head;
             if (index == 0)
             {
-                Node index1 = head;
-                head=new Node(data);
+                Node<T> index1 = head;
+                head = new Node<T>(data);
                 head.Next = index1;
                 Count++;
                 return;
             }
-            Node pervious=FindNode(index-1);
-            Node temp = pervious?.Next;
-            Node myNode= new Node(data);
+            Node<T> pervious = FindNode(index - 1);
+            Node<T> temp = pervious?.Next;
+            Node<T> myNode = new Node<T>(data);
             pervious.Next = myNode;
             myNode.Next = temp;
             Count++;
@@ -92,22 +97,25 @@ namespace Custom_LinkedList
             //node.Next.Next= behind;
             #endregion
         }
-        public void Remove(string data) 
+        public void Remove(T data)
         {
-            Node node = head;
+            Node<T> node = head;
             while (node != null)
             {
-                if (node.Next?.Data == data)
+                //bool? t = null;
+                //bool t1 = null;
+                var tempNode = node.Next?.Data.Equals(data);
+                if (tempNode != null && tempNode.Value)
                 {
-                    Node later2 = node.Next.Next;
+                    Node<T> later2 = node.Next.Next;
                     node.Next = later2;
-                    Count--;                    
+                    Count--;
                 }
                 node = node?.Next;
             }
-            if (head.Data == data)
+            if (head.Data.Equals(data))
             {
-                Node later2 = head.Next;
+                Node<T> later2 = head.Next;
                 head = later2;
                 Count--;
             }
@@ -127,19 +135,20 @@ namespace Custom_LinkedList
             //node.Next = later;
             //Count--;
         }
-        public void RemoveAt(int index) 
+        public void RemoveAt(int index)
         {
+            // IEnumerable IEnumerator ICollection IList
             index = index < 0 ? 0 : index;
             index = index > Count ? Count : index;
-           
+
             if (index == 0)
-            {                
+            {
                 head = head?.Next;
-                Count = head != null ? Count-1 : Count;
+                Count = head != null ? Count - 1 : Count;
                 return;
             }
-            Node pervious = FindNode(index - 1);           
-            pervious.Next = pervious.Next?.Next; 
+            Node<T> pervious = FindNode(index - 1);
+            pervious.Next = pervious.Next?.Next;
             Count--;
             #region 隱藏
             //if (index == 1)
@@ -169,7 +178,7 @@ namespace Custom_LinkedList
             #endregion
         }
 
-        internal void AddRange(JennyList list2)
+        internal void AddRange(JennyList<T> list2)
         {
             #region 龜兔賽跑1
             //this.head = list2.head;
@@ -207,27 +216,27 @@ namespace Custom_LinkedList
             //}
             #endregion
             #region 龜兔賽跑(全部斷開)
-            
-            Node node = this.head;
+
+            Node<T> node = this.head;
             while (node.Next != null)
-            {               
+            {
                 node = node?.Next;
             }
-            Node temp = node;
+            Node<T> temp = node;
             node.Next = list2.head;
-            Node turtle = this.head;
-            Node rabbit = this.head;
-            while (turtle.Next != null && rabbit.Next.Next!=null)
-            {                
-                turtle=turtle?.Next;
-                rabbit=rabbit?.Next.Next;
-                if (turtle.Data == rabbit.Data)
+            Node<T> turtle = this.head;
+            Node<T> rabbit = this.head;
+            while (turtle.Next != null && rabbit.Next.Next != null)
+            {
+                turtle = turtle?.Next;
+                rabbit = rabbit?.Next.Next;
+                if (turtle.Data.Equals(rabbit.Data))
                 {
                     temp.Next = null;
                     break;
                 }
             }
-            this.Count+= list2.Count;
+            this.Count += list2.Count;
             #endregion
 
             #region 記憶體位置 + HashSet
@@ -274,24 +283,35 @@ namespace Custom_LinkedList
 
         }
 
-        internal void RemoveRange(JennyList list3)
+        internal void RemoveRange(JennyList<T> list3)
         {
-            Node inputNode = list3.head;           
+            Node<T> inputNode = list3.head;
             while (inputNode != null)
             {
-                this.Remove(inputNode.Data);                                
-                inputNode=inputNode?.Next; 
+                this.Remove(inputNode.Data);
+                inputNode = inputNode?.Next;
             }
         }
 
         internal void PrintAllNode()
         {
-            Node node = this.head;
+            Node<T> node = this.head;
             while (node != null)
             {
                 Console.WriteLine(node.Data);
                 node = node?.Next;
             }
+        }
+
+
+        IEnumerator<T> IEnumerable<T>.GetEnumerator()
+        {
+            return new ReverseEnumerator<T>(this);
+        }
+
+        public IEnumerator GetEnumerator()
+        {
+            return new ReverseEnumerator<T>(this);
         }
     }
 }
