@@ -33,7 +33,27 @@ namespace Custom_LinkedList
             }
             return node;
         }
-
+        public JennyList<T2> map<T2>(JennyList<T> datas, Func<T, T2> callback)
+        {
+            JennyList<T2> list = new JennyList<T2>();
+            for (int i = 0; i < Count; i++)
+            {
+                list.Add(callback(datas[i]));
+            }
+            return list;
+        }
+        public JennyList<T> filter<T>(JennyList<T> datas, Func<T, bool> callback)
+        {
+            JennyList<T> list = new JennyList<T>();
+            for (int i = 0; i < Count; i++)
+            {
+                if (callback(datas[i]))
+                {
+                    list.Add(datas[i]);
+                }
+            }
+            return list;
+        }
         public void Add(T data)
         {
             if (head == null)
@@ -313,5 +333,6 @@ namespace Custom_LinkedList
         {
             return new ReverseEnumerator<T>(this);
         }
+
     }
 }

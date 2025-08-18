@@ -34,6 +34,10 @@ namespace Custom_LinkedList
             list.Add(2);
             list.Add(3);
             list.Add(4);
+            list.Add(5);
+            list.Add(6);
+            list.Add(7);
+            list.Add(8);
 
 
             //list.Insert(6,"AA");
@@ -74,7 +78,8 @@ namespace Custom_LinkedList
             //}
 
 
-            var res = list.Where(x => x % 2 == 0).OrderBy(x => x).ToList();
+            // var res = list.filter(list, x => x % 2 == 0);
+            var res = list.map(list, x => x * 3);
 
             foreach (var data in res)
             {
@@ -97,9 +102,9 @@ namespace Custom_LinkedList
             //{
             //    Console.WriteLine(enumerator.Current);
             //}
-            HashSet<int> list2 = new HashSet<int>();
-            var enumerator = list2.GetEnumerator();
-            Dictionary<string, string> keyValuePairs = new Dictionary<string, string>();
+            //HashSet<int> list2 = new HashSet<int>();
+            //var enumerator = list2.GetEnumerator();
+            //Dictionary<string, string> keyValuePairs = new Dictionary<string, string>();
             //foreach (var data in list)
             //{
             //    Console.WriteLine(data);
